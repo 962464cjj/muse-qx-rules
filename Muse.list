@@ -1,0 +1,48 @@
+# Muse QX 分流（最新版，来源 jingcaifeng666-prog/muse-shadowrocket-rules，仓库更新日期 2026-12-15，共32条）
+# 用法：整段粘贴到 QX 配置 [filter_local] 靠前位置（geoip/final 之前）
+# 把每行最后的 proxy 换成你自己的策略组名
+# 注意：含鉴权7条，Facebook/Instagram/Quest 登录会跟着走同一策略；介意就把那7行行首加 #
+
+# --- 核心 4 域 ---
+host-suffix, muse.ai, proxy
+host-suffix, metaaivm.com, proxy
+host-suffix, metaaiusercontent.com, proxy
+host-suffix, meta.ai, proxy
+
+# --- 扩展（产物 / 中继 / 想象）---
+host-suffix, museai.com, proxy
+host-suffix, ecto1.ai, proxy
+host-suffix, ecto1usercontent.com, proxy
+host-suffix, meta-agents-apps.workers.dev, proxy
+host, production.museai.com, proxy
+host, meta-ohttp-config-prod.fastly-edge.com, proxy
+host, meta-ohttp-relay-prod.fastly-edge.com, proxy
+host, imagine.meta.com, proxy
+
+# --- 2026-12-15 新增 8 条 ---
+host-suffix, hatch.club, proxy
+host, node.hatch.one, proxy
+host, genai-hatch-realtime.facebook.com, proxy
+host, meta-ai-realtime.facebook.com, proxy
+host, shortwave.facebook.com, proxy
+host, ar-genai.graph.meta.com, proxy
+host-suffix, ai.meta.com, proxy
+host-suffix, aidemos.meta.com, proxy
+
+# --- 鉴权 7 域 ---
+host, auth.meta.com, proxy
+host, accountscenter.meta.com, proxy
+host, meta.graph.meta.com, proxy
+host, ar.graph.meta.com, proxy
+host, graph.facebook.com, proxy
+host, b-graph.facebook.com, proxy
+host, www.facebook.com, proxy
+
+# --- Meta AI / Llama 3 条 ---
+host-suffix, llama.com, proxy
+host-suffix, llamameta.net, proxy
+host-suffix, atmeta.com, proxy
+
+# --- 社区出现过、作用未确认 2 条 ---
+host, ep7.facebook.com, proxy
+host-keyword, muse-spark, proxy
