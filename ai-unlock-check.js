@@ -31,7 +31,8 @@ var UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KH
 var TIMEOUT = 8000;
 
 function req(url, extraOpts) {
-  var opts = { policy: POLICY };
+  var opts = {};
+  if (POLICY) opts.policy = POLICY;
   if (extraOpts) { for (var k in extraOpts) opts[k] = extraOpts[k]; }
   var started = Date.now();
   return $task.fetch({
@@ -223,9 +224,17 @@ function esc(s) {
   return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 var finished = false;
+var watchdog = null;
 function finish(lines) {
   if (finished) return;
   finished = true;
+  if (watchdog !== null && typeof clearTimeout === "function") clearTimeout(watchdog);
+  var plain = lines.map(function (l) { return l.replace(/<[^>]+>/g, ""); }).join("\n");
+  console.log("AI解锁查询结果（节点：" + (POLICY || "当前策略") + "）\n" + plain);
+  if (!POLICY && typeof $notify === "function") {
+    // 直接点运行（非长按节点）时没有结果弹窗，用通知把结果推出去
+    $notify("🤖 AI 解锁查询", "当前策略出口", plain);
+  }
   var content = "------------------------------</br>" + lines.join("</br></br>") +
     "</br>------------------------------</br>" +
     "<font color=#CD5C5C><b>节点</b> ➟ " + esc(POLICY || "当前策略") + "</font></br>" +
@@ -234,6 +243,12 @@ function finish(lines) {
   $done({ title: "🤖 AI 解锁查询", htmlMessage: content });
 }
 
+console.log("AI解锁查询开始，节点：" + (POLICY || "当前策略（直接运行）") + "，约 5-15 秒出结果");
+if (typeof setTimeout === "function") {
+  watchdog = setTimeout(function () {
+    finish(["⏱ 检测超时（25 秒未完成），换个节点或重试一次"]);
+  }, 25000);
+}
 Promise.all([
   checkChatGPT(), checkClaude(), checkGemini(),
   checkGrok(), checkCopilot(), checkPerplexity()
