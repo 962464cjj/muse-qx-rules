@@ -1,0 +1,1 @@
+{"description":"长按节点一次测 ChatGPT / Claude / Gemini / Grok / Copilot / Perplexity 解锁情况","name":"AI 解锁查询","task":["event-interaction https://raw.githubusercontent.com/962464cjj/muse-qx-rules/main/ai-unlock-check.js, tag=AI解锁查询, img-url=sparkles.system, enabled=true"]}
